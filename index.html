@@ -660,7 +660,7 @@ body.dark .post-media-action{background:linear-gradient(135deg,#263653,#202a42);
 </section>
 <section id="profilePage" class="hidden"><div class="card nx-profile-shell"><div class="nx-cover"><span> NEXORA </span><label class="nx-cover-camera">📷 غلاف<input id="coverFile" type="file" accept="image/*" hidden></label></div><div class="nx-profile-identity"><div class="nx-profile-avatar-wrap"><img id="profilePhoto" class="profile-photo" alt="الصورة الشخصية"><label class="nx-avatar-camera">📷<input id="avatarFile" type="file" accept="image/*" hidden></label></div><h2 id="profileName"></h2><div class="nx-profile-counts"><span><b id="friendsCount">—</b> الأصدقاء</span><span><b id="postsCount">—</b> المنشورات</span><span><b id="followersCount">—</b> المتابعون</span></div><div class="nx-profile-actions"><button class="primary" id="profileAddStory">＋ إضافة إلى القصة</button><button class="secondary" id="toggleProfileEditor">✎ تعديل الملف الشخصي</button></div></div><div class="nx-profile-tabs"><button class="active" data-profile-tab="all">الكل</button><button data-profile-tab="photos">الصور</button><button data-profile-tab="reels">Reels</button></div><div id="profileEditor" class="nx-profile-editor hidden"><div class="section-title">تعديل الملف الشخصي</div><input id="profileDisplayName" class="field" placeholder="الاسم الكامل"><input id="profileUsername" class="field" placeholder="اسم المستخدم"><textarea id="profileBio" class="field" placeholder="نبذة تعريفية"></textarea><label class="muted" for="chatAvatarShape">شكل صورتي في شريط المحادثات</label><select id="chatAvatarShape" class="field"><option value="heart">قلب 💜</option><option value="circle">دائرة</option><option value="square">مربع بزوايا مستديرة</option><option value="rectangle">مستطيل</option></select><input id="profileCountry" class="field" placeholder="الدولة (مثال: الجزائر)" list="nexoraCountries"><input id="profileWorkType" class="field" maxlength="100" placeholder="نوع العمل أو النشاط"><select id="profileGender" class="field"><option value="">الجنس (اختياري)</option><option value="ذكر">ذكر</option><option value="أنثى">أنثى</option><option value="أفضل عدم التحديد">أفضل عدم التحديد</option></select><label class="muted" for="profileBirthDate">تاريخ الميلاد</label><input id="profileBirthDate" class="field" type="date"><select id="profileMaritalStatus" class="field"><option value="">الحالة الاجتماعية (اختياري)</option><option value="أعزب">أعزب</option><option value="متزوج">متزوج</option><option value="مطلق">مطلق</option><option value="أرمل">أرمل</option></select><button class="primary" id="saveProfileBtn">حفظ الملف الشخصي</button><div id="profileMessage" class="message"></div></div><div class="nx-profile-section"><div class="nx-profile-section-title">نبذة سريعة</div><div id="profileIntro" class="nx-profile-intro">أضف معلوماتك من تعديل الملف الشخصي.</div></div><div class="nx-profile-section"><div class="nx-profile-section-title">الأصدقاء <span id="profileFriendsCount"></span></div><div id="profileFriends" class="nx-profile-friends">جارٍ تحميل الأصدقاء...</div></div><div class="nx-profile-section"><div class="nx-profile-section-title">المنشورات</div><div class="nx-profile-composer"><span id="profileComposerAvatar">N</span><button id="profileComposerButton" type="button">بماذا تفكر؟</button></div><div id="profilePosts"><div class="empty">جارٍ تحميل المنشورات...</div></div></div></div></section>
 <section id="privacyPage" class="hidden"><div class="card"><div class="section-title">إعدادات الخصوصية</div><div class="setting-row"><span>إخفاء قائمة الأصدقاء</span><input id="hideFriends" type="checkbox"></div><div class="setting-row"><span>إخفاء قائمة المتابعين</span><input id="hideFollowers" type="checkbox"></div><button class="primary" id="savePrivacyBtn">حفظ الخصوصية</button><div id="privacyMessage" class="message"></div></div></section>
-<section id="settingsPage" class="hidden"><div class="card"><div class="section-title">الإعدادات</div><div class="setting-row"><span>الوضع الليلي</span><input id="darkToggle" type="checkbox" onchange="setDarkMode(this.checked)"></div></div><div class="card"><div class="section-title">خصوصية الملف الشخصي</div><p class="muted">اختر المعلومات التي تسمح بعرضها للعامة. الإخفاء هو الوضع الافتراضي.</p><div class="setting-row"><span>إظهار الدولة</span><input id="showCountryPublic" type="checkbox"></div><div class="setting-row"><span>إظهار نوع العمل</span><input id="showWorkTypePublic" type="checkbox"></div><div class="setting-row"><span>إظهار الجنس</span><input id="showGenderPublic" type="checkbox"></div><div class="setting-row"><span>إظهار تاريخ الميلاد</span><input id="showBirthDatePublic" type="checkbox"></div><div class="setting-row"><span>إظهار الحالة الاجتماعية</span><input id="showMaritalStatusPublic" type="checkbox"></div><button class="primary" id="saveProfileVisibilityBtn" type="button">حفظ إعدادات الخصوصية</button><div id="profileVisibilityMessage" class="message"></div></div><div class="card"><div class="section-title">الأمان وكلمة المرور</div><input id="newPassword" class="field" type="password" autocomplete="new-password" placeholder="كلمة المرور الجديدة"><input id="confirmNewPassword" class="field" type="password" autocomplete="new-password" placeholder="تأكيد كلمة المرور الجديدة"><button class="primary" id="changePasswordBtn" type="button">تغيير كلمة المرور</button><div id="passwordChangeMessage" class="message"></div></div><div id="ownerUserStats" class="card hidden"><div class="section-title">إحصائيات NEXORA</div><div id="ownerUserStatsBody" class="muted">اضغط تحديث لعرض الإحصائيات.</div><button id="refreshOwnerStats" class="secondary" type="button" onclick="renderOwnerUserStats()">تحديث الإحصائيات</button></div></section>
+<section id="settingsPage" class="hidden"><div class="card"><div class="section-title">الإعدادات</div><div class="setting-row"><span>الوضع الليلي</span><input id="darkToggle" type="checkbox" onchange="setDarkMode(this.checked)"></div></div><div class="card"><div class="section-title">خصوصية الملف الشخصي</div><p class="muted">اختر المعلومات التي تسمح بعرضها للعامة. الإخفاء هو الوضع الافتراضي.</p><div class="setting-row"><span>إظهار الدولة</span><input id="showCountryPublic" type="checkbox"></div><div class="setting-row"><span>إظهار نوع العمل</span><input id="showWorkTypePublic" type="checkbox"></div><div class="setting-row"><span>إظهار الجنس</span><input id="showGenderPublic" type="checkbox"></div><div class="setting-row"><span>إظهار تاريخ الميلاد</span><input id="showBirthDatePublic" type="checkbox"></div><div class="setting-row"><span>إظهار الحالة الاجتماعية</span><input id="showMaritalStatusPublic" type="checkbox"></div><button class="primary" id="saveProfileVisibilityBtn" type="button">حفظ إعدادات الخصوصية</button><div id="profileVisibilityMessage" class="message"></div></div><div class="card"><div class="section-title">الأمان وكلمة المرور</div><input id="newPassword" class="field" type="password" autocomplete="new-password" placeholder="كلمة المرور الجديدة"><input id="confirmNewPassword" class="field" type="password" autocomplete="new-password" placeholder="تأكيد كلمة المرور الجديدة"><button class="primary" id="changePasswordBtn" type="button">تغيير كلمة المرور</button><div id="passwordChangeMessage" class="message"></div></div><div id="nexoraResendTestPanel" class="card hidden"><div class="section-title">اختبار البريد الإلكتروني</div><p class="muted">اختبار آمن لإرسال رسالة تجريبية إلى بريد المالك المسجّل فقط.</p><button id="nexoraResendTestBtn" class="primary" type="button">إرسال رسالة اختبار</button><div id="nexoraResendTestStatus" class="message" role="status" aria-live="polite"></div></div><div id="ownerUserStats" class="card hidden"><div class="section-title">إحصائيات NEXORA</div><div id="ownerUserStatsBody" class="muted">اضغط تحديث لعرض الإحصائيات.</div><button id="refreshOwnerStats" class="secondary" type="button" onclick="renderOwnerUserStats()">تحديث الإحصائيات</button></div></section>
 <section id="pagesPage" class="hidden">
 <div class="card"><div class="section-title">الصفحات العامة</div><p class="muted">اكتشف صفحات المجتمع أو أنشئ صفحة خاصة بنشاطك أو مشروعك.</p><button class="primary" id="openCreatePageBtn">＋ إنشاء صفحة</button></div>
 <div id="createPagePanel" class="card hidden"><div class="section-title">إنشاء صفحة جديدة</div><input id="newPageName" class="field" maxlength="80" placeholder="اسم الصفحة"><input id="newPageUsername" class="field" maxlength="30" placeholder="اسم المستخدم للرابط (مثال: my-shop)"><textarea id="newPageDescription" class="field" maxlength="1000" placeholder="وصف الصفحة"></textarea><input id="newPageCategory" class="field" maxlength="60" placeholder="التصنيف"><input id="newPageAvatar" class="field" type="url" placeholder="رابط صورة الصفحة (اختياري)"><input id="newPageCover" class="field" type="url" placeholder="رابط صورة الغلاف (اختياري)"><label class="setting-row"><span>صفحة عامة يمكن للجميع رؤيتها</span><input id="newPagePublic" type="checkbox" checked></label><div class="composer-row"><button class="primary" id="createPageBtn">إنشاء الصفحة</button><button class="secondary" id="cancelCreatePageBtn">إلغاء</button></div><div id="createPageStatus" class="message"></div></div>
@@ -3569,6 +3569,47 @@ window.nexoraRefreshHome=async function(){
   }
 };
 </script>
+
+<script>
+/* NEXORA owner-only Resend test. The authenticated Supabase session is attached by supabase-js. */
+(function(){
+  const OWNER_ID="3ec455f7-810c-42db-a51c-534393ba2856";
+  const panel=document.getElementById("nexoraResendTestPanel");
+  const button=document.getElementById("nexoraResendTestBtn");
+  const status=document.getElementById("nexoraResendTestStatus");
+  if(!panel||!button||!status||!window.db?.auth)return;
+  function applySession(session){
+    const allowed=!!(session?.user?.id===OWNER_ID);
+    panel.classList.toggle("hidden",!allowed);
+    if(!allowed)status.textContent="";
+  }
+  window.db.auth.getSession().then(({data,error})=>{
+    if(error){panel.classList.add("hidden");return;}
+    applySession(data?.session||null);
+  }).catch(()=>panel.classList.add("hidden"));
+  window.db.auth.onAuthStateChange((_event,session)=>applySession(session));
+  button.addEventListener("click",async()=>{
+    const {data:sessionData}=await window.db.auth.getSession();
+    if(sessionData?.session?.user?.id!==OWNER_ID){
+      applySession(null);
+      status.textContent="يجب تسجيل الدخول بحساب المالك.";
+      return;
+    }
+    button.disabled=true;
+    status.textContent="جارٍ إرسال طلب الاختبار...";
+    try{
+      const {data,error}=await window.db.functions.invoke("nexora-resend-test",{body:{}});
+      if(error)throw error;
+      if(!data?.success)throw new Error(data?.message||"لم يؤكد الخادم قبول طلب الإرسال.");
+      status.textContent="✓ قبل Resend طلب إرسال الرسالة. تحقق من البريد الوارد ومجلد الرسائل غير المرغوب فيها.";
+    }catch(error){
+      console.error("NEXORA Resend test:",error);
+      status.textContent="تعذر إرسال الاختبار: "+(error?.message||"خطأ غير معروف");
+    }finally{button.disabled=false;}
+  });
+})();
+</script>
+
 </body>
 </html>
 <!-- NEXORA inline JavaScript syntax validation -->
